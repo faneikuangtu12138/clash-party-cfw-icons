@@ -10,6 +10,13 @@ runuser -u builder -- bash -c 'cd /tmp/arch-build && makepkg --noconfirm --nodep
 package=(/tmp/arch-build/*.pkg.tar.zst)
 pacman -U --noconfirm "${package[0]}"
 pacman -Qk clash-party-cfw-icons-bin
+grep -Fx 'Name=Clash Party' /usr/share/applications/mihomo-party.desktop
+grep -Fx 'When = PreTransaction' /usr/share/libalpm/hooks/05-clash-party-tun.hook
+test -x /usr/lib/clash-party/prepare-tun
+sh -n /usr/lib/clash-party/prepare-tun
+for core in mihomo mihomo-alpha mihomo-smart; do
+    test "$(stat -c '%u:%a' "/opt/clash-party/resources/sidecar/$core")" = 0:4755
+done
 cmp /usr/share/icons/hicolor/256x256/apps/mihomo-party.png /work/build/icon.png
 ldd /opt/clash-party/mihomo-party | tee /tmp/arch-ldd.log
 if grep -q 'not found' /tmp/arch-ldd.log; then

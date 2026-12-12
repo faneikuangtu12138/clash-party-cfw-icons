@@ -39,7 +39,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          name: Clash Party CFW icons ${{ github.ref_name }}
+          name: Clash Party ${{ github.ref_name }}
           body: '经典渐变小猫：关闭深蓝、规则与直连绿色、全局与 TUN 橙色；透明背景。下载 setup.exe 安装包或 portable.7z 便携包。'
           prerelease: false
           files: |

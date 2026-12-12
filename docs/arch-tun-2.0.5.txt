@@ -1,0 +1,55 @@
+KERNEL 7.3.8-arch1-1
+TEST baseline old
+time="2026-12-12T07:42:42.606668408Z" level=info msg="[TUN] Tun adapter listening at: Mihomo([198.18.0.1/30],[]), mtu: 1500, auto route: true, auto redir: false, ip stack: Mixed, dns mode: "
+RESULT baseline old OK
+TEST baseline new
+time="2026-12-12T07:42:43.317469171Z" level=info msg="[TUN] Tun adapter listening at: Mihomo([198.18.0.1/30],[]), mtu: 1500, auto route: true, auto redir: false, ip stack: Mixed, dns mode: "
+RESULT baseline new OK
+TEST missing old
+time="2026-12-12T07:42:44.046454925Z" level=error msg="Start TUN listening error: configure tun interface: no such device"
+RESULT missing old FAILED
+TEST missing new
+time="2026-12-12T07:42:44.752769795Z" level=error msg="Start TUN listening error: configure tun interface: no such device"
+RESULT missing new FAILED
+TEST preload old
+time="2026-12-12T07:42:45.460565065Z" level=info msg="[TUN] Tun adapter listening at: Mihomo([198.18.0.1/30],[]), mtu: 1500, auto route: true, auto redir: false, ip stack: Mixed, dns mode: "
+RESULT preload old OK
+TEST preload new
+time="2026-12-12T07:42:46.169164493Z" level=info msg="[TUN] Tun adapter listening at: Mihomo([198.18.0.1/30],[]), mtu: 1500, auto route: true, auto redir: false, ip stack: Mixed, dns mode: "
+RESULT preload new OK
+COMPLETE
+KERNEL 7.2.15-arch1-1
+TEST baseline old
+time="2026-12-12T07:42:47.583920194Z" level=info msg="[TUN] Tun adapter listening at: Mihomo([198.18.0.1/30],[]), mtu: 1500, auto route: true, auto redir: false, ip stack: Mixed, dns mode: "
+RESULT baseline old OK
+TEST baseline new
+time="2026-12-12T07:42:48.297922340Z" level=info msg="[TUN] Tun adapter listening at: Mihomo([198.18.0.1/30],[]), mtu: 1500, auto route: true, auto redir: false, ip stack: Mixed, dns mode: "
+RESULT baseline new OK
+TEST missing old
+time="2026-12-12T07:42:49.026340247Z" level=error msg="Start TUN listening error: configure tun interface: no such device"
+RESULT missing old FAILED
+TEST missing new
+time="2026-12-12T07:42:49.731734910Z" level=error msg="Start TUN listening error: configure tun interface: no such device"
+RESULT missing new FAILED
+TEST preload old
+time="2026-12-12T07:42:50.443893375Z" level=info msg="[TUN] Tun adapter listening at: Mihomo([198.18.0.1/30],[]), mtu: 1500, auto route: true, auto redir: false, ip stack: Mixed, dns mode: "
+RESULT preload old OK
+TEST preload new
+time="2026-12-12T07:42:51.162248798Z" level=info msg="[TUN] Tun adapter listening at: Mihomo([198.18.0.1/30],[]), mtu: 1500, auto route: true, auto redir: false, ip stack: Mixed, dns mode: "
+RESULT preload new OK
+COMPLETE
+
+ARCH CHROOT / PACMAN
+clash-party-cfw-icons-bin: 287 total files, 0 missing files
+Name=Clash Party
+(1/1) Checking TUN for Clash Party before kernel upgrade...
+[2026-12-12T07:47:42+0000] [ALPM] upgraded clash-party-cfw-icons-bin (2.0.4_cfw.1-1 -> 2.0.5_cfw.1-1)
+[2026-12-12T07:47:43+0000] [ALPM] running '05-clash-party-tun.hook'...
+[2026-12-12T07:47:43+0000] [ALPM] upgraded linux (7.2.15.arch1-1 -> 7.3.8.arch1-1)
+APP / Xvfb
+[2026-12-12T07:48:00.741Z] [INFO] [manager] Core ready after 1 attempts (100ms)
+[2026-12-12T07:48:00.861Z] [INFO] [manager] TUN permissions validated successfully
+time="2026-12-12T07:48:00.857903059Z" level=info msg="[TUN] Tun adapter listening at: Mihomo([198.18.0.1/30],[]), mtu: 1500, auto route: true, auto redir: false, ip stack: Mixed, dns mode: "
+3: Mihomo: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN mode DEFAULT group default qlen 500
+Running kernel: 6.18.58.1-microsoft-standard-WSL2
+APP_TUN_READY

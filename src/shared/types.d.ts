@@ -283,8 +283,9 @@ interface ISmartModelStatus {
 }
 
 interface IAppConfig {
-  operationMode?: 'standard' | 'simple'
-  modeSelected?: boolean
+  mcpEnabled?: boolean
+  mcpPort?: number
+  mcpToken?: string
   core: 'mihomo' | 'mihomo-alpha' | 'mihomo-smart' | 'mihomo-specific'
   specificVersion?: string
   enableSmartCore: boolean
@@ -383,9 +384,10 @@ interface IAppConfig {
   delayTestUrl?: string
   delayTestTimeout?: number
   networkLatencyTargets?: INetworkLatencyTarget[]
-  networkIPProvider?: 'ip.sb' | 'ipwho.is' | 'ipapi.is'
+  networkIPProvider?: 'ip.sb' | 'ipwho.is' | 'ipapi.is' | 'internetdata'
   networkInfoCardOrder?: NetworkInfoCardKey[]
   subscriptionTimeout?: number
+  yamlMaxAliasCount?: number
   encryptedPassword?: number[]
   controlDns?: boolean
   disableDnsOverrideGuard?: boolean
@@ -599,12 +601,13 @@ interface ISubscriptionUserInfo {
 
 interface IProfileItem {
   id: string
-  type: 'remote' | 'local' | 'plugin'
+  type: 'remote' | 'local'
   name: string
   url?: string // remote
   file?: string // local
   interval?: number | string
   home?: string
+  customHome?: string
   updated?: number
   override?: string[]
   useProxy?: boolean

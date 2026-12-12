@@ -1,6 +1,6 @@
-# Clash Party：经典 CFW 小猫版
+# Clash Party
 
-基于 [Clash Party v2.0.4](https://github.com/mihomo-party-org/clash-party/tree/v2.0.4) 的个人定制版本。
+基于 [Clash Party v2.0.5](https://github.com/mihomo-party-org/clash-party/tree/v2.0.5) 的个人定制版本。
 
 ![图标预览](images/classic-cfw-preview.png)
 
@@ -36,9 +36,24 @@ tar -xzf clash-party-cfw-icons-bin-PKGBUILD.tar.gz -C ./pkgbuild
 yay -Bi ./pkgbuild
 ```
 
-`PKGBUILD` 下载已编译程序并验证 SHA-256，只在本机封包，不需要编译 Electron 或安装 Node.js。启动命令为 `clash-party`，桌面菜单名称为 Clash Party (CFW Icons)。包声明了与原版 Clash Party / Mihomo Party 的冲突，由 pacman 提示处理替换。
+`PKGBUILD` 下载已编译程序并验证 SHA-256，只在本机封包，不需要编译 Electron 或安装 Node.js。启动命令为 `clash-party`，桌面菜单名称为 Clash Party。包声明了与原版 Clash Party / Mihomo Party 的冲突，由 pacman 提示处理替换。
 
 本定制包尚未发布到 AUR，因此 `yay -S clash-party-cfw-icons-bin` 暂不可用；发布到 AUR 需要单独的 AUR 账号和 SSH 密钥，GitHub 账号不能代替。Linux 的更新由 pacman / PKGBUILD 管理。
+
+### Arch 更新与虚拟网卡
+
+本版在 pacman 替换或移除 TUN 模块前，检查并尝试加载当前内核的 `tun` 驱动。已加载时直接跳过，遵循模块黑名单。失败不会中止系统更新。它不会自动打开代理、修改 GNOME 网络配置或启用 TUN。卸载包时会一并移除钩子。
+
+如果安装本版前已经更新过 Linux 内核，旧模块可能已被移除。请重启进入新内核再打开虚拟网卡。以后升级内核后也建议重启。若仍报错，请保留提示中的原始错误，并在终端查看以下信息。
+
+```sh
+uname -r
+ls -ld "/usr/lib/modules/$(uname -r)/kernel" /sys/class/misc/tun /dev/net/tun
+pacman -Qkk clash-party-cfw-icons-bin
+findmnt -no OPTIONS -T /opt/clash-party
+```
+
+[本次版本差异与 TUN 交叉测试](docs/arch-tun-2.0.5.md)
 
 ## Fedora Linux x86_64
 

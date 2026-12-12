@@ -30,6 +30,6 @@ writeFileSync(
   'dist/latest.yml',
   yaml.stringify({
     version,
-    changelog: '经典 CFW 渐变小猫：关闭深蓝、规则与直连绿色、全局与 TUN 橙色，透明背景。'
+    changelog: '同步 Clash Party 2.0.5，保留经典渐变小猫图标。Arch 版增加内核升级前的 TUN 检查。'
   })
 )

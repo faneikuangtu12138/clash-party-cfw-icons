@@ -8,7 +8,7 @@ url='https://github.com/faneikuangtu12138/clash-party-cfw-icons'
 license=('GPL-3.0-only')
 depends=('alsa-lib' 'gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils'
          'at-spi2-core' 'util-linux-libs' 'libsecret' 'wl-clipboard' 'cups'
-         'libxkbcommon' 'libdrm' 'mesa' 'gcc-libs')
+         'libxkbcommon' 'libdrm' 'mesa' 'gcc-libs' 'kmod' 'iproute2')
 optdepends=('libappindicator-gtk3: tray indicator on compatible desktops')
 provides=('clash-party' 'mihomo-party')
 conflicts=('clash-party' 'clash-party-bin' 'clash-party-git' 'mihomo-party'
@@ -33,7 +33,7 @@ package() {
     install -dm755 "${pkgdir}/usr/share/applications"
     cat > "${pkgdir}/usr/share/applications/mihomo-party.desktop" <<'DESKTOP'
 [Desktop Entry]
-Name=Clash Party (CFW Icons)
+Name=Clash Party
 GenericName=Proxy Client
 Comment=Clash Party with classic CFW gradient cat icons
 Exec=clash-party %U
@@ -45,4 +45,28 @@ MimeType=x-scheme-handler/clash;x-scheme-handler/mihomo;
 Keywords=proxy;clash;mihomo;vpn;
 StartupWMClass=mihomo-party
 DESKTOP
+
+    # Preload the running kernel's TUN driver while its module tree still exists.
+    # Only match transactions replacing kernel modules. Never block an upgrade.
+    install -dm755 "${pkgdir}/usr/share/libalpm/hooks" "${pkgdir}/usr/lib/clash-party"
+    cat > "${pkgdir}/usr/share/libalpm/hooks/05-clash-party-tun.hook" <<'HOOK'
+[Trigger]
+Type = Path
+Operation = Upgrade
+Operation = Remove
+Target = usr/lib/modules/*/kernel/drivers/net/tun.ko*
+
+[Action]
+Description = Checking TUN for Clash Party before kernel upgrade...
+When = PreTransaction
+Exec = /usr/lib/clash-party/prepare-tun
+HOOK
+    cat > "${pkgdir}/usr/lib/clash-party/prepare-tun" <<'SCRIPT'
+#!/bin/sh
+[ -e /sys/class/misc/tun ] && exit 0
+[ -d "/usr/lib/modules/$(uname -r)/kernel" ] || exit 0
+/usr/bin/modprobe --use-blacklist tun || echo 'Clash Party: TUN unavailable. Reboot into the updated kernel before using TUN.' >&2
+exit 0
+SCRIPT
+    chmod 755 "${pkgdir}/usr/lib/clash-party/prepare-tun"
 }
