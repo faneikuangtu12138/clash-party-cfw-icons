@@ -4,11 +4,15 @@ mkdir -p /work/dist/fedora
 cat /etc/fedora-release
 test "$(rpm -E '%{fedora}')" = 45
 
+# This project's locally built RPM is unsigned. Verify the published SHA-256
+# and RPM's internal digests without changing Fedora's system verification policy.
+(cd /work/dist && sha256sum -c -- *.rpm.sha256)
+rpmkeys --checksig --nosignature /work/dist/*.rpm
+
 # Resolve runtime dependencies using only the package's own Requires first.
 dnf -y --setopt=install_weak_deps=False install /work/dist/*.rpm
 rpm -qi clash-party-cfw-icons-bin
 rpm -q --requires clash-party-cfw-icons-bin
-rpm --checksig /work/dist/*.rpm
 # The upstream post-install script sets the sandbox/core setuid permissions.
 rpm -V --nomode clash-party-cfw-icons-bin
 test -x /usr/bin/clash-party
