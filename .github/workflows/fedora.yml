@@ -36,8 +36,8 @@ jobs:
           pnpm exec electron-vite build
           pnpm exec electron-builder --linux rpm --x64 --publish never
           node scripts/cfw-rpm-release.mjs
-      - name: Verify install and startup on Fedora 44
-        run: docker run --rm -v "$PWD:/work" -w /work registry.fedoraproject.org/fedora:44 bash packaging/fedora/verify.sh
+      - name: Verify install and startup on Fedora 45
+        run: docker run --rm -v "$PWD:/work" -w /work registry.fedoraproject.org/fedora:45 bash packaging/fedora/verify.sh
       - name: Determine release tag
         id: version
         run: node -e "console.log('tag=v' + JSON.parse(require('fs').readFileSync('package.json')).version)" >> "$GITHUB_OUTPUT"

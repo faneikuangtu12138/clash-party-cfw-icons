@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euxo pipefail
 mkdir -p /work/dist/fedora
+cat /etc/fedora-release
+test "$(rpm -E '%{fedora}')" = 45
 
 # Resolve runtime dependencies using only the package's own Requires first.
 dnf -y --setopt=install_weak_deps=False install /work/dist/*.rpm
@@ -13,6 +15,10 @@ test -x /usr/bin/clash-party
 cfw_binary="$(readlink -f /usr/bin/clash-party)"
 cfw_install_dir="$(dirname "$cfw_binary")"
 test "$(stat -c '%a' "$cfw_install_dir/chrome-sandbox")" = 4755
+for core in mihomo mihomo-alpha mihomo-smart; do
+    test "$(stat -c '%u:%a' "$cfw_install_dir/resources/sidecar/$core")" = 0:4755
+done
+grep -Fx 'Name=Clash Party' /usr/share/applications/mihomo-party.desktop
 ldd "$cfw_binary" | tee /work/dist/fedora/ldd.log
 if grep -q 'not found' /work/dist/fedora/ldd.log; then
     exit 1
