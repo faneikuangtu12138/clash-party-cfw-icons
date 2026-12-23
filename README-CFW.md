@@ -55,25 +55,20 @@ findmnt -no OPTIONS -T /opt/clash-party
 
 [本次版本差异与 TUN 交叉测试](docs/arch-tun-2.0.5.md)
 
-## Fedora Linux x86_64
+## Fedora 45 x86_64
 
-当前更新提供 Windows 和 Arch Linux 安装包。Fedora 可从 [v2.0.3-cfw.1](https://github.com/faneikuangtu12138/clash-party-cfw-icons/releases/tag/v2.0.3-cfw.1) 下载已验证的 RPM，在文件所在目录打开终端：
-
-```bash
-sudo dnf install ./clash-party-linux-2.0.3-cfw.1-x86_64.rpm
-```
-
-DNF 会从已配置的 Fedora 软件源自动安装所需依赖。安装后在应用菜单打开 **Clash Party**，或运行 `clash-party`。软件包名为 `clash-party-cfw-icons-bin`，与原版 Clash Party / Mihomo Party 冲突；如已安装原版，需要先通过包管理器处理替换。个人订阅和配置通过软件导入。
-
-下载同名 `.rpm.sha256` 文件可在安装前校验：
+适用于使用 DNF 的 Fedora Workstation 和 KDE。退出旧版后，下载 [RPM 安装包](https://github.com/faneikuangtu12138/clash-party-cfw-icons/releases/download/v2.0.5-cfw.1/clash-party-linux-2.0.5-cfw.1-x86_64.rpm) 和 [SHA-256 校验文件](https://github.com/faneikuangtu12138/clash-party-cfw-icons/releases/download/v2.0.5-cfw.1/clash-party-linux-2.0.5-cfw.1-x86_64.rpm.sha256)，在两个文件所在的目录运行
 
 ```bash
-sha256sum -c clash-party-linux-2.0.3-cfw.1-x86_64.rpm.sha256
+sha256sum -c clash-party-linux-2.0.5-cfw.1-x86_64.rpm.sha256 &&
+  sudo dnf install ./clash-party-linux-2.0.5-cfw.1-x86_64.rpm
 ```
 
-后续版本下载新 RPM 后再次运行 `sudo dnf install ./新文件名.rpm`。卸载程序使用 `sudo dnf remove clash-party-cfw-icons-bin`。此安装方式适用于 Fedora Workstation / KDE 等使用 DNF 的常规 Fedora 系统。
+此自建 RPM 未签名，SHA-256 用于检查下载完整性。DNF 会从 Fedora 软件源安装依赖。同一命令也适用于从旧版定制 RPM 升级。安装后在应用菜单打开 **Clash Party**，或以普通用户运行 `clash-party`。
 
-RPM 由 Fedora RPM CFW build 流程生成，在 Fedora 44 容器中验证依赖安装、图标、动态库、程序与内核启动以及卸载。容器验证不包含完整桌面环境的托盘交互。
+软件包名为 `clash-party-cfw-icons-bin`，与原版 Clash Party / Mihomo Party 冲突。如已安装原版，先备份个人配置，再检查 DNF 提示的冲突包。卸载本包可执行 `sudo dnf remove clash-party-cfw-icons-bin`。
+
+[Fedora 45 构建记录](https://github.com/faneikuangtu12138/clash-party-cfw-icons/actions/runs/51308296953)包含依赖安装、图标、动态库、程序与内核启动以及卸载测试。容器测试未覆盖完整桌面环境的托盘交互和 TUN 联网。
 
 ## 从源码构建
 
